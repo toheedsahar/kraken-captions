@@ -74,6 +74,9 @@ def generate_ass(
         is_rtl = True
         font = "Arial"
 
+    # Encoding -1 lets libass detect the base direction, so RTL word order is right
+    encoding = -1 if is_rtl else 1
+
     # Alignment: 2 = bottom-center, 5 = center-center
     alignment = 5 if position == "center" else 2
 
@@ -98,7 +101,7 @@ def generate_ass(
         f"Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Default,{font},{font_size},&H00FFFFFF,{ass_highlight},"
         f"&H00000000,&H00000000,-1,0,0,0,100,100,1,0,1,{outline},2,"
-        f"{alignment},50,50,{margin_v},1\n"
+        f"{alignment},50,50,{margin_v},{encoding}\n"
         f"\n"
         f"[Events]\n"
         f"Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "

@@ -116,6 +116,20 @@ python kraken.py video.mp4 --keep-subs
 | Urdu | Yes | Yes | Yes |
 | Hebrew | Yes | Yes | Yes |
 
+## Urdu and Other Right-to-Left Languages
+
+Urdu, Arabic and Hebrew captions keep the right word order and joined letters, and the active word is highlighted as it is spoken.
+
+```bash
+python kraken.py video.mp4 --engine whisper --language ur
+```
+
+![Urdu caption example](docs/urdu-caption-example.png)
+
+Checked on a 45 second Urdu clip (CC0 audiobook from archive.org): Whisper returned 101 words with timings and the captions were burned in with FFmpeg. Whisper's Urdu text is not perfect, so check it before you publish.
+
+For Urdu the font is set to Arial. If you want another font that has Urdu letters, change `font` in `subtitle_generator.py`.
+
 ## No API Key? Use Local Mode
 
 ```bash
