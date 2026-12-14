@@ -49,6 +49,8 @@ def parse_args():
     parser.add_argument("--language", default="auto",
                         choices=["auto", "en", "hi", "ur", "he"],
                         help="Language (default: auto-detect)")
+    parser.add_argument("--roman", action="store_true",
+                        help="Roman letters (Roman Urdu style) for Urdu or Hindi speech. Uses Hindi mode")
     parser.add_argument("--font", default="Montserrat ExtraBold",
                         help="Subtitle font name (default: Montserrat ExtraBold)")
     parser.add_argument("--font-size", type=int, default=44,
@@ -98,7 +100,11 @@ def main():
     # Step 1: Transcribe
     # ---------------------------------------------------------------
     print("[1/3] Transcribing...")
-    words = transcribe(args.input, engine=args.engine, language=args.language)
+    language = "hi" if args.roman else args.language
+    words = transcribe(args.input, engine=args.engine, language=language)
+    if args.roman:
+        from romanizer import romanize_words
+        words = romanize_words(words)
 
     if not words:
         print("Error: No words detected in the video.")

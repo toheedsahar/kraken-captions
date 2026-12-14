@@ -130,6 +130,14 @@ Checked on a 45 second Urdu clip (CC0 audiobook from archive.org): Whisper retur
 
 For Urdu the font is set to Arial. If you want another font that has Urdu letters, change `font` in `subtitle_generator.py`.
 
+### Roman letters (Roman Urdu style)
+
+```bash
+python kraken.py video.mp4 --engine whisper --roman
+```
+
+`--roman` runs the speech in Hindi mode, which writes full vowels, and turns the Devanagari words into Roman letters ("agrej", "chalna", "nahin"). English words stay as they are. The spelling is a simple draft style, not a fixed standard, so read it before you publish. Use the `large-v3` model (the default for `--engine whisper`) for better accuracy: the small model I tested with dropped the first seconds of a clip.
+
 ## No API Key? Use Local Mode
 
 ```bash
